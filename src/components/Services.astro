@@ -1,0 +1,145 @@
+---
+const services = [
+  {
+    icon: '&#9775;',
+    title: 'Masajes Terap\u00e9uticos',
+    desc: 'T\u00e9cnicas ancestrales combinadas con m\u00e9todos modernos para liberar tensiones profundas y restaurar la vitalidad de tu cuerpo.',
+  },
+  {
+    icon: '&#10022;',
+    title: 'Tratamientos Faciales',
+    desc: 'Rituales de belleza con ingredientes naturales que rejuvenecen, hidratan y devuelven la luminosidad a tu piel.',
+  },
+  {
+    icon: '&#127807;',
+    title: 'Aromaterapia',
+    desc: 'Aceites esenciales cuidadosamente seleccionados que armonizan mente y cuerpo en una experiencia multisensorial \u00fanica.',
+  },
+  {
+    icon: '&#128996;',
+    title: 'Reflexolog\u00eda',
+    desc: 'Estimulaci\u00f3n de puntos energ\u00e9ticos en pies y manos que activan los procesos naturales de sanaci\u00f3n del cuerpo.',
+  },
+  {
+    icon: '&#9832;',
+    title: 'Sauna & Vapor',
+    desc: 'Circuitos de calor que purifican tu organismo, mejoran la circulaci\u00f3n y preparan tu cuerpo para una relajaci\u00f3n total.',
+  },
+  {
+    icon: '&#127754;',
+    title: 'Jacuzzi & Hidroterapia',
+    desc: 'Aguas termales y jets terap\u00e9uticos que disuelven el estr\u00e9s mientras envuelven tu cuerpo en burbujas de bienestar.',
+  },
+];
+---
+
+<section class="section services-section" id="servicios">
+  <div class="container">
+    <div class="section-header fade-in">
+      <h2>Nuestros Servicios</h2>
+      <div class="divider"></div>
+      <p>Cada tratamiento es una experiencia personalizada, dise&ntilde;ada para tu bienestar integral.</p>
+    </div>
+
+    <div class="services-grid">
+      {services.map((service, i) => (
+        <div class={`service-card fade-in fade-in-delay-${(i % 3) + 1}`}>
+          <div class="service-icon">
+            <Fragment set:html={service.icon} />
+          </div>
+          <h3>{service.title}</h3>
+          <p>{service.desc}</p>
+          <div class="service-line"></div>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>
+
+<style>
+  .services-section {
+    background: var(--color-white);
+  }
+
+  .services-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 32px;
+  }
+
+  .service-card {
+    background: var(--color-light);
+    padding: 44px 32px;
+    border-radius: var(--radius-md);
+    text-align: center;
+    transition: all var(--transition);
+    position: relative;
+    overflow: hidden;
+  }
+
+  .service-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 3px;
+    background: linear-gradient(90deg, var(--color-primary), var(--color-accent));
+    transform: scaleX(0);
+    transition: transform var(--transition);
+  }
+
+  .service-card:hover::before {
+    transform: scaleX(1);
+  }
+
+  .service-card:hover {
+    transform: translateY(-6px);
+    box-shadow: var(--shadow-lg);
+  }
+
+  .service-icon {
+    font-size: 2.4rem;
+    margin-bottom: 20px;
+    color: var(--color-primary);
+    line-height: 1;
+  }
+
+  .service-card h3 {
+    font-family: var(--font-heading);
+    font-size: 1.35rem;
+    font-weight: 500;
+    margin-bottom: 14px;
+    color: var(--color-dark);
+  }
+
+  .service-card p {
+    font-size: 0.92rem;
+    color: var(--color-text-light);
+    line-height: 1.7;
+  }
+
+  .service-line {
+    width: 30px;
+    height: 1px;
+    background: var(--color-accent);
+    margin: 24px auto 0;
+  }
+
+  @media (max-width: 900px) {
+    .services-grid {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+
+  @media (max-width: 600px) {
+    .services-grid {
+      grid-template-columns: 1fr;
+      gap: 24px;
+    }
+
+    .service-card {
+      padding: 36px 28px;
+    }
+  }
+</style>

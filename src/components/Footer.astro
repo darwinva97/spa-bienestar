@@ -1,0 +1,227 @@
+---
+const currentYear = new Date().getFullYear();
+
+const links = {
+  servicios: [
+    'Masajes Terapéuticos',
+    'Tratamientos Faciales',
+    'Aromaterapia',
+    'Reflexología',
+    'Sauna & Vapor',
+    'Jacuzzi & Hidroterapia',
+  ],
+  empresa: [
+    { label: 'Sobre Nosotros', href: '#' },
+    { label: 'Nuestro Equipo', href: '#' },
+    { label: 'Certificaciones', href: '#' },
+    { label: 'Trabaja con Nosotros', href: '#' },
+  ],
+};
+---
+
+<footer class="footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <div class="footer-logo">
+          <span class="logo-icon">&#10047;</span>
+          <span class="logo-text">Serenity <span class="logo-accent">Spa</span></span>
+        </div>
+        <p>
+          Tu santuario de bienestar en el corazón de la ciudad.
+          Donde la serenidad y el lujo se encuentran para crear
+          momentos de pura tranquilidad.
+        </p>
+        <div class="social-links">
+          <a href="#" aria-label="Facebook" class="social-link">Fb</a>
+          <a href="#" aria-label="Instagram" class="social-link">Ig</a>
+          <a href="#" aria-label="WhatsApp" class="social-link">Wa</a>
+        </div>
+      </div>
+
+      <div class="footer-col">
+        <h4>Servicios</h4>
+        <ul>
+          {links.servicios.map((s) => (
+            <li><a href="#servicios">{s}</a></li>
+          ))}
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h4>Empresa</h4>
+        <ul>
+          {links.empresa.map((item) => (
+            <li><a href={item.href}>{item.label}</a></li>
+          ))}
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h4>Contacto</h4>
+        <ul class="contact-list">
+          <li>Av. de la Serenidad 420<br />Col. Bienestar, CDMX</li>
+          <li>+52 (55) 1234-5678</li>
+          <li>info@serenityspa.mx</li>
+          <li>Lun - Sáb: 9:00 - 21:00<br />Dom: 10:00 - 18:00</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <p>&copy; {currentYear} Serenity Spa. Todos los derechos reservados.</p>
+      <div class="footer-bottom-links">
+        <a href="#">Aviso de Privacidad</a>
+        <a href="#">Términos y Condiciones</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<style>
+  .footer {
+    background: var(--color-dark);
+    color: rgba(255, 255, 255, 0.7);
+    padding: 80px 0 0;
+  }
+
+  .footer-grid {
+    display: grid;
+    grid-template-columns: 1.4fr 1fr 1fr 1fr;
+    gap: 48px;
+    padding-bottom: 60px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  }
+
+  .footer-logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 20px;
+  }
+
+  .footer-logo .logo-icon {
+    font-size: 1.4rem;
+    color: var(--color-primary);
+  }
+
+  .footer-logo .logo-text {
+    font-family: var(--font-heading);
+    font-size: 1.4rem;
+    color: var(--color-white);
+  }
+
+  .footer-logo .logo-accent {
+    color: var(--color-primary);
+    font-style: italic;
+  }
+
+  .footer-brand p {
+    font-size: 0.9rem;
+    line-height: 1.7;
+    margin-bottom: 24px;
+  }
+
+  .social-links {
+    display: flex;
+    gap: 12px;
+  }
+
+  .social-link {
+    width: 40px;
+    height: 40px;
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.75rem;
+    font-weight: 500;
+    letter-spacing: 0.03em;
+    color: rgba(255, 255, 255, 0.6);
+    transition: all var(--transition);
+  }
+
+  .social-link:hover {
+    border-color: var(--color-accent);
+    color: var(--color-accent);
+    background: rgba(196, 168, 130, 0.1);
+  }
+
+  .footer-col h4 {
+    font-family: var(--font-heading);
+    font-size: 1.15rem;
+    font-weight: 500;
+    color: var(--color-white);
+    margin-bottom: 24px;
+  }
+
+  .footer-col ul {
+    list-style: none;
+  }
+
+  .footer-col li {
+    margin-bottom: 10px;
+  }
+
+  .footer-col a {
+    font-size: 0.88rem;
+    color: rgba(255, 255, 255, 0.6);
+    transition: color var(--transition);
+  }
+
+  .footer-col a:hover {
+    color: var(--color-accent);
+  }
+
+  .contact-list li {
+    font-size: 0.88rem;
+    line-height: 1.6;
+    margin-bottom: 14px;
+  }
+
+  .footer-bottom {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 28px 0;
+  }
+
+  .footer-bottom p {
+    font-size: 0.82rem;
+    color: rgba(255, 255, 255, 0.4);
+  }
+
+  .footer-bottom-links {
+    display: flex;
+    gap: 24px;
+  }
+
+  .footer-bottom-links a {
+    font-size: 0.82rem;
+    color: rgba(255, 255, 255, 0.4);
+  }
+
+  .footer-bottom-links a:hover {
+    color: rgba(255, 255, 255, 0.7);
+  }
+
+  @media (max-width: 900px) {
+    .footer-grid {
+      grid-template-columns: 1fr 1fr;
+    }
+  }
+
+  @media (max-width: 600px) {
+    .footer-grid {
+      grid-template-columns: 1fr;
+      gap: 36px;
+    }
+
+    .footer-bottom {
+      flex-direction: column;
+      gap: 16px;
+      text-align: center;
+    }
+  }
+</style>

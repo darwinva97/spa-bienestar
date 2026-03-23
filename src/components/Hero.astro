@@ -1,0 +1,189 @@
+---
+---
+
+<section class="hero">
+  <div class="hero-overlay"></div>
+  <div class="hero-particles">
+    <span class="particle"></span>
+    <span class="particle"></span>
+    <span class="particle"></span>
+    <span class="particle"></span>
+    <span class="particle"></span>
+  </div>
+  <div class="container hero-content">
+    <p class="hero-tag">Bienestar &middot; Armon&iacute;a &middot; Serenidad</p>
+    <h1>Descubre tu Refugio<br />de Paz Interior</h1>
+    <p class="hero-desc">
+      Sum&eacute;rgete en una experiencia sensorial &uacute;nica donde cada detalle
+      est&aacute; dise&ntilde;ado para restaurar tu equilibrio y renovar tu esp&iacute;ritu.
+    </p>
+    <div class="hero-actions">
+      <a href="#reserva" class="btn btn-primary">Reserva tu Experiencia</a>
+      <a href="#servicios" class="btn btn-outline">Explorar Servicios</a>
+    </div>
+    <div class="hero-scroll">
+      <span>Descubre m&aacute;s</span>
+      <div class="scroll-line"></div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .hero {
+    position: relative;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background:
+      linear-gradient(135deg, var(--color-dark) 0%, #3D5A3F 40%, #4A6A4D 70%, #5B7B5E 100%);
+    overflow: hidden;
+  }
+
+  .hero-overlay {
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(ellipse at 20% 50%, rgba(196, 168, 130, 0.12) 0%, transparent 60%),
+      radial-gradient(ellipse at 80% 20%, rgba(91, 123, 94, 0.2) 0%, transparent 50%),
+      radial-gradient(ellipse at 50% 80%, rgba(44, 62, 45, 0.3) 0%, transparent 50%);
+  }
+
+  .hero-particles {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+  }
+
+  .particle {
+    position: absolute;
+    width: 2px;
+    height: 2px;
+    background: rgba(255, 255, 255, 0.15);
+    border-radius: 50%;
+    animation: float-up linear infinite;
+  }
+
+  .particle:nth-child(1) { left: 15%; animation-duration: 14s; animation-delay: 0s; }
+  .particle:nth-child(2) { left: 35%; animation-duration: 18s; animation-delay: 3s; }
+  .particle:nth-child(3) { left: 55%; animation-duration: 16s; animation-delay: 6s; }
+  .particle:nth-child(4) { left: 75%; animation-duration: 20s; animation-delay: 2s; }
+  .particle:nth-child(5) { left: 90%; animation-duration: 15s; animation-delay: 8s; }
+
+  @keyframes float-up {
+    0% {
+      transform: translateY(100vh) scale(0);
+      opacity: 0;
+    }
+    10% {
+      opacity: 1;
+    }
+    90% {
+      opacity: 1;
+    }
+    100% {
+      transform: translateY(-10vh) scale(1);
+      opacity: 0;
+    }
+  }
+
+  .hero-content {
+    position: relative;
+    z-index: 2;
+    text-align: center;
+    color: var(--color-white);
+    padding: 120px 24px 80px;
+    animation: hero-fade-in 1.2s ease forwards;
+  }
+
+  @keyframes hero-fade-in {
+    from {
+      opacity: 0;
+      transform: translateY(24px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  .hero-tag {
+    font-family: var(--font-body);
+    font-size: 0.8rem;
+    font-weight: 400;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--color-accent);
+    margin-bottom: 28px;
+  }
+
+  .hero h1 {
+    font-family: var(--font-heading);
+    font-size: clamp(2.6rem, 6vw, 4.5rem);
+    font-weight: 300;
+    color: var(--color-white);
+    line-height: 1.15;
+    margin-bottom: 28px;
+    letter-spacing: 0.02em;
+  }
+
+  .hero-desc {
+    font-size: 1.1rem;
+    font-weight: 300;
+    line-height: 1.8;
+    color: rgba(255, 255, 255, 0.8);
+    max-width: 520px;
+    margin: 0 auto 44px;
+  }
+
+  .hero-actions {
+    display: flex;
+    gap: 16px;
+    justify-content: center;
+    flex-wrap: wrap;
+  }
+
+  .hero-scroll {
+    position: absolute;
+    bottom: 40px;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .hero-scroll span {
+    font-size: 0.7rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: rgba(255, 255, 255, 0.5);
+  }
+
+  .scroll-line {
+    width: 1px;
+    height: 40px;
+    background: linear-gradient(to bottom, rgba(255,255,255,0.4), transparent);
+    animation: scroll-pulse 2s ease-in-out infinite;
+  }
+
+  @keyframes scroll-pulse {
+    0%, 100% { opacity: 0.3; transform: scaleY(0.7); }
+    50% { opacity: 1; transform: scaleY(1); }
+  }
+
+  @media (max-width: 768px) {
+    .hero-content {
+      padding: 100px 20px 100px;
+    }
+
+    .hero-desc {
+      font-size: 1rem;
+    }
+
+    .hero-scroll {
+      display: none;
+    }
+  }
+</style>
